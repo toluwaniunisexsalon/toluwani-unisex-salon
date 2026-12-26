@@ -1,280 +1,121 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOLUWANI UNISEX SALON | Barbing, Hair & Beauty</title>
-<meta name="theme-color" content="#000000">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOLUWANI UNISEX SALON - Barbing, Hair & Beauty</title>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-body{background:#0a0a0a;color:#fff}
-a{color:#d4af37;text-decoration:none}
-header{background:#000;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:2px solid #d4af37}
-.logo{font-size:18px;font-weight:900;line-height:1.1}
-.logo span{color:#d4af37}
-nav a{margin-left:12px;font-size:13px;font-weight:bold;color:#fff}
-.hero{background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1000&q=80') center/cover;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px 20px}
-.hero h1{font-size:36px;line-height:1.1}
-.hero h1 span{color:#d4af37}
-.hero p{margin:14px 0;color:#ddd;font-size:16px;line-height:1.5}
-.badge{background:#d4af37;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px}
-.btn{background:#d4af37;color:#000;padding:15px 30px;border-radius:30px;font-weight:900;display:inline-block;margin:6px}
-.btn2{background:transparent;color:#fff;border:2px solid #d4af37;padding:13px 28px;border-radius:30px;font-weight:900;display:inline-block}
-section{padding:32px 18px;max-width:920px;margin:auto}
-h2{font-size:26px;margin-bottom:6px}
-h2 span{color:#d4af37}
-.sub{color:#aaa;margin-bottom:20px;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:18px}
-.card h3{color:#d4af37;margin-bottom:6px;font-size:17px}
-.card p{color:#ccc;font-size:14px;line-height:1.5}
-.price{font-size:22px;font-weight:900;margin-top:10px}
-.tag{display:inline-block;background:#2a2200;color:#d4af37;padding:3px 8px;border-radius:10px;font-size:11px;margin-top:8px}
-.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.gallery img{width:100%;height:140px;object-fit:cover;border-radius:12px;border:1px solid #333}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:15px}
-button{width:100%;background:#d4af37;color:#000;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
-.info{background:#1a1a1a;border-radius:16px;padding:20px;line-height:1.9}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:30px;z-index:999;box-shadow:0 5px 20px rgba(0,0,0,.6)}
-footer{text-align:center;padding:25px;color:#888;font-size:13px;border-top:1px solid #222;line-height:1.6}
-.careers-link{color:#666;font-size:12px;text-decoration:underline;cursor:pointer}
-.careers-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:1000;overflow-y:auto;padding:20px}
-.careers-box{background:#111;border:1px solid #333;border-radius:16px;max-width:500px;margin:30px auto;padding:22px}
-.shop-cat{margin:22px 0 10px;color:#d4af37;font-size:18px;border-left:4px solid #d4af37;padding-left:10px}
-.add-btn{background:#d4af37;color:#000;border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;width:100%}
-.cart-btn{position:fixed;bottom:92px;right:20px;background:#d4af37;color:#000;padding:13px 18px;border-radius:30px;font-weight:900;z-index:999;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.6);border:none;width:auto;font-size:14px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;border:1px solid #333;padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
-.cart-item button{width:auto;padding:6px 10px;background:#333;color:#fff;font-size:14px}
-.shop-img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid #333}
-.shop-price{background:#d4af37;color:#000;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:900;font-size:16px;margin-top:8px}
-.close-btn{background:#222!important;color:#fff!important;margin-top:8px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}nav{display:none}}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">TOLUWANI<br><span>UNISEX SALON</span></div>
-<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#booking">Booking</a></nav>
-</header>
-<div class="hero" id="home">
-<div class="badge">✨ FOR MEN & WOMEN ✨</div>
-<h1>LOOK GOOD.<br><span>FEEL CONFIDENT.</span></h1>
-<p>Barbing • Hair • Beauty • Pedicure • Manicure<br>Clean, Sharp & Affordable. Walk-ins Welcome.</p>
-<p>⭐ 4.9 | 1,000+ Happy Customers</p>
-<a class="btn" href="#booking">BOOK NOW</a>
-<a class="btn2" href="#shop">SHOP PRODUCTS</a>
-</div>
-<section id="services">
-<h2>Our <span>Services & Prices</span></h2>
-<p class="sub">No hidden charges. Pay after your service. Cash & Transfer accepted.</p>
-<div class="grid">
-<div class="card"><h3>✂️ Barbing / Haircut</h3><p>Fade, Low Cut, Afro, Dreadlocks, Taper, Kids Cut</p><div class="price">₦1,500</div><span class="tag">MOST POPULAR</span></div>
-<div class="card"><h3>🪒 Shaving / Beard</h3><p>Clean shaving, beard trim, shaping, hot towel</p><div class="price">₦300</div><span class="tag">FAST - 15 MINS</span></div>
-<div class="card"><h3>🦶 Pedicure</h3><p>Foot scrub, nail cleaning, massage, polish</p><div class="price">₦500</div></div>
-<div class="card"><h3>💅 Manicure</h3><p>Nail cleaning, shaping, polish, hand massage</p><div class="price">₦500</div></div>
-<div class="card"><h3>👩‍🦱 Female Hair Styling</h3><p>Braiding, Wig Fixing, Silk Press, Hair Wash & Treatment</p><div class="price">From ₦2,000</div></div>
-<div class="card"><h3>👑 Full Package - VIP</h3><p>Barbing + Shaving + Pedicure + Facial</p><div class="price">₦2,500 <small>Save ₦300</small></div><span class="tag">BEST VALUE</span></div>
-</div>
-</section>
-<section id="shop">
-<h2>Shop <span>Products</span></h2>
-<p class="sub">Buy products online. Pay with Paystack. We go confirm your order.</p>
-<h3 class="shop-cat">💈 Barbing Products</h3>
-<div class="grid">
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80"><h3>Professional Clipper</h3><p>Sharp, durable, for home & salon use</p><div class="shop-price">₦25,000</div><button class="add-btn" onclick="addToCart('Professional Clipper',25000)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1593702288056-7927b442d0fa?w=600&q=80"><h3>Beard Oil</h3><p>Softens beard, stops itching, fresh smell</p><div class="shop-price">₦5,000</div><button class="add-btn" onclick="addToCart('Beard Oil',5000)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80"><h3>Shaving Cream</h3><p>Smooth shave, no bumps</p><div class="shop-price">₦3,500</div><button class="add-btn" onclick="addToCart('Shaving Cream',3500)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80"><h3>Aftershave Spray</h3><p>Cooling, fresh, stops irritation</p><div class="shop-price">₦4,000</div><button class="add-btn" onclick="addToCart('Aftershave Spray',4000)">ADD TO CART</button></div>
-</div>
-<h3 class="shop-cat">💇‍♀️ Female Hair Products</h3>
-<div class="grid">
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80"><h3>Hair Growth Oil</h3><p>For fast growth & edges</p><div class="shop-price">₦6,000</div><button class="add-btn" onclick="addToCart('Hair Growth Oil',6000)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80"><h3>Human Hair Wig - 22"</h3><p>Soft, natural, reusable</p><div class="shop-price">₦65,000</div><button class="add-btn" onclick="addToCart('Human Hair Wig 22 inch',65000)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80"><h3>Attachment - 3 Packs</h3><p>For braiding, long lasting</p><div class="shop-price">₦7,500</div><button class="add-btn" onclick="addToCart('Attachment 3 Packs',7500)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=80"><h3>Hair Conditioner</h3><p>Soft & shiny hair</p><div class="shop-price">₦4,500</div><button class="add-btn" onclick="addToCart('Hair Conditioner',4500)">ADD TO CART</button></div>
-</div>
-<h3 class="shop-cat">🧴 Beauty Products</h3>
-<div class="grid">
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"><h3>Facial Cleanser</h3><p>Clear skin, no pimples</p><div class="shop-price">₦5,500</div><button class="add-btn" onclick="addToCart('Facial Cleanser',5500)">ADD TO CART</button></div>
-<div class="card"><img class="shop-img" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80"><h3>Body Lotion</h3><p>Glowing skin, all day</p><div class="shop-price">₦6,500</div><button class="add-btn" onclick="addToCart('Body Lotion',6500)">ADD TO CART</button></div>
-</div>
-</section>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F4F1E8;color:#222}
+.top{background:#C9A227;color:#0A1F44;padding:9px 12px;font-size:12px;text-align:center;font-weight:900}
+header{background:#0A1F44;padding:14px;position:sticky;top:0;z-index:99;box-shadow:0 4px 15px #0003}
+.logo{color:#fff;font-size:23px;font-weight:900}.logo span{color:#D4AF37}.logo small{display:block;font-size:11px;letter-spacing:3px;color:#D4AF37}
+.search{display:flex;margin:12px 0;background:#fff;border-radius:25px;overflow:hidden}
+.search input{flex:1;border:0;padding:12px 14px;outline:0}.search button{background:#D4AF37;color:#0A1F44;border:0;padding:0 18px;font-weight:900}
+.nav{display:flex;gap:8px;overflow:auto}.nav a{background:#fff;color:#0A1F44;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 13px;border-radius:20px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#0A1F44 0%,#143C7A 55%,#C9A227 100%);color:#fff;padding:22px;border-radius:18px;margin:12px}
+.hero h1{font-size:27px;line-height:1.1}.hero p{margin:9px 0;font-size:14px;opacity:.9}.hero button{border:0;padding:12px 18px;border-radius:25px;font-weight:900;margin:5px 5px 0 0}.bGold{background:#D4AF37;color:#0A1F44}.bWhite{background:#fff;color:#0A1F44}
+.cats{display:flex;gap:10px;overflow:auto;padding:0 12px}.cat{min-width:82px;background:#fff;border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0001;border-top:3px solid #D4AF37}.cat i{font-size:24px;display:block;margin-bottom:5px}
+.section{margin:16px 12px}.section h2{font-size:18px;margin-bottom:10px}.section h2 span{color:#0A1F44}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001;padding-bottom:10px;position:relative}
+.card img{width:100%;height:150px;object-fit:cover}.badge{position:absolute;top:8px;left:8px;background:#D4AF37;color:#0A1F44;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
+.card h3{font-size:14px;padding:8px 8px 2px}.card p{font-size:12px;color:#777;padding:0 8px}.price{color:#0A1F44;font-weight:900;font-size:16px;padding:5px 8px}.old{color:#aaa;font-size:12px;text-decoration:line-through}.add{margin:5px 8px 0;width:calc(100% - 16px);background:#0A1F44;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:900}
+.service{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001;border-left:4px solid #D4AF37}
+.service b{font-size:15px}.service small{color:#777}.service button{background:#C9A227;color:#0A1F44;border:0;padding:9px 13px;border-radius:20px;font-weight:900}
+.box{background:#fff;border-radius:16px;padding:16px;margin:12px;box-shadow:0 2px 10px #0001}
+.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
+.btn{width:100%;background:#0A1F44;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px}.btn2{background:#C9A227;color:#0A1F44}
+footer{background:#0A1F44;color:#D4AF37;text-align:center;padding:22px;font-size:13px}footer b{color:#fff}.staff{color:#fff;font-weight:bold;cursor:pointer;text-decoration:underline}
+.cartbtn{position:fixed;bottom:18px;right:14px;background:#0A1F44;color:#fff;border:2px solid #D4AF37;padding:14px 18px;border-radius:30px;font-weight:900;z-index:99}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:200;overflow:auto}.modalBox{background:#fff;margin:20px;border-radius:16px;padding:16px}
+.cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}.card img{height:200px}}
+</style></head><body>
+<div class="top">✨ GOLD STANDARD BEAUTY | FREE DELIVERY IN Mansoura OVER ₦20,000 | ⭐ 4.9 (1,000+ Reviews)</div>
+<header><div class="logo">TOLUWANI <span>UNISEX SALON</span><small>BARBING • HAIR • BEAUTY</small></div>
+<div class="search"><input id="searchBox" placeholder="Search clipper, wig, beard oil..."><button onclick="doSearch()">SEARCH</button></div>
+<div class="nav"><a href="#shop">🛍️ Shop</a><a href="#services">💈 Services</a><a href="#booking">📅 Book</a><a href="#support">💬 Support</a><a href="#gallery">📸 Gallery</a></div></header>
 
-<section id="gallery">
-<h2>Our <span>Work / Gallery</span></h2>
-<p class="sub">Real cuts, real styles from our salon.</p>
-<div class="gallery">
-<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1599351431202-1e6263a20e2c?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80">
+<div class="hero"><p style="background:#D4AF37;color:#0A1F44;display:inline-block;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:900">✨ YOUR BEAUTY, OUR PRIDE</p><h1>Look Sharp.<br>Feel Beautiful.<br>Shop With Ease.</h1><p>Barbing • Female Hair • Beauty • Nails — All in one royal place.</p><button class="bGold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button> <button class="bWhite" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">BOOK APPOINTMENT</button></div>
+
+<div class="cats">
+<div class="cat" onclick="filterCat('all')"><i>🛍️</i>All</div>
+<div class="cat" onclick="filterCat('barbing')"><i>💈</i>Barbing</div>
+<div class="cat" onclick="filterCat('female')"><i>💇‍♀️</i>Female Hair</div>
+<div class="cat" onclick="filterCat('beauty')"><i>🧴</i>Beauty</div>
+<div class="cat" onclick="filterCat('nails')"><i>💅</i>Nails</div>
 </div>
-</section>
 
-<section id="booking">
-<h2>Book <span>Appointment</span></h2>
-<p class="sub">Fill this form. We go call you to confirm.</p>
-<div class="info">
-<input type="text" id="bName" placeholder="Your Full Name">
-<input type="tel" id="bPhone" placeholder="Your Phone Number e.g 0803...">
-<select id="bService">
-<option>Barbing / Haircut - ₦1,500</option>
-<option>Shaving / Beard - ₦300</option>
-<option>Pedicure - ₦500</option>
-<option>Manicure - ₦500</option>
-<option>Female Hair Styling - From ₦2,000</option>
-<option>Full Package VIP - ₦2,500</option>
-</select>
-<input type="date" id="bDate">
-<select id="bTime"><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option></select>
-<button onclick="bookNow()">BOOK APPOINTMENT</button>
-<p style="font-size:13px;color:#aaa;text-align:center;margin-top:10px">No payment now. Pay after service.</p>
-</div>
-</section>
+<div class="section" id="shop"><h2>🔥 Flash Deals <span>Today</span></h2><div class="grid" id="productGrid"></div></div>
 
-<section id="support">
-<h2>Need <span>Help?</span></h2>
-<p class="sub">Complain, ask question, or report order problem. No WhatsApp. Only you and us go see am.</p>
-<div class="info">
-<input type="text" id="sName" placeholder="Your Name">
-<input type="tel" id="sPhone" placeholder="Your Phone Number">
-<select id="sType"><option>Complaint about Service</option><option>Complaint about Product / Order</option><option>Payment Problem</option><option>Question</option><option>Other</option></select>
-<textarea id="sMsg" rows="4" placeholder="Write your complaint here..."></textarea>
-<button onclick="sendSupport()">SEND TO SUPPORT</button>
-<p style="font-size:13px;color:#aaa;text-align:center;margin-top:10px">We go reply you by phone / email within 24 hours.</p>
-</div>
-</section>
+<div class="section" id="services"><h2>💈 Our Services <span>— Book Now</span></h2><div id="serviceList"></div></div>
 
-<section>
-<h2>Visit <span>Us</span></h2>
-<div class="info">
-📍 <b>Address:</b> Mansoura, Dakahlia, Egypt<br>
-⏰ <b>Open:</b> Mon - Sun | 8:00 AM - 9:00 PM<br>
-📞 <b>Phone:</b> +20 100 123 4567<br>
-⭐ <b>Rating:</b> 4.9 (1,000+ reviews)<br><br>
-<button onclick="document.getElementById('support').scrollIntoView({behavior:'smooth'})">CONTACT SUPPORT</button>
-</div>
-</section>
-<footer>
-<b>TOLUWANI UNISEX SALON</b><br>
-Barbing • Hair • Beauty • Mansoura, Dakahlia, Egypt<br>
-© 2026 TOLUWANI UNISEX SALON. All Rights Reserved.<br><br>
-<span class="careers-link" onclick="openAdmin()">Staff Only • Support Inbox</span>
-</footer>
-
-<button class="cart-btn" onclick="openCart()">🛒 CART (<span id="cartCount">0</span>)</button>
-<a class="wa" href="#support">💬</a>
-
-<div id="cartModal" class="careers-modal"><div class="careers-box">
-<h2>Your <span>Cart</span></h2>
-<div id="cartItems"></div>
-<p style="margin:12px 0;font-size:18px"><b>Total: <span id="cartTotal">₦0</span></b></p>
-<input type="text" id="cName" placeholder="Your Full Name">
-<input type="tel" id="cPhone" placeholder="Your Phone Number">
-<input type="text" id="cAddress" placeholder="Delivery Address">
-<button onclick="checkout()">PAY WITH PAYSTACK 💳</button>
-<button class="close-btn" onclick="closeCart()">CLOSE</button>
+<div class="section" id="gallery"><h2>📸 Our Work</h2><div class="grid">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" style="width:100%;height:150px;object-fit:cover;border-radius:14px">
+<img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80" style="width:100%;height:150px;object-fit:cover;border-radius:14px">
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" style="width:100%;height:150px;object-fit:cover;border-radius:14px">
+<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" style="width:100%;height:150px;object-fit:cover;border-radius:14px">
 </div></div>
 
-<div id="adminModal" class="careers-modal"><div class="careers-box">
-<h2>Staff <span>Only</span></h2>
-<div id="adminLogin">
-<p class="sub">Enter PIN to see customer complaints.</p>
-<input type="password" id="adminPin" placeholder="Enter PIN" inputmode="numeric">
-<button onclick="checkPin()">UNLOCK INBOX</button>
-<button class="close-btn" onclick="closeAdmin()">CLOSE</button>
-</div>
-<div id="adminInbox" style="display:none">
-<h3 style="color:#d4af37;margin:10px 0">Support Inbox</h3>
-<div id="inboxList"></div>
-<p style="font-size:13px;color:#aaa;margin-top:10px">New complaints also go enter your email: ajayimayowa335@gmail.com<br>To reply, call the customer number.</p>
-<button onclick="clearInbox()" style="background:#333;color:#fff;margin-top:10px">CLEAR ALL</button>
-<button class="close-btn" onclick="closeAdmin()">CLOSE</button>
-</div>
-</div></div>
+<div class="box" id="booking"><h2>📅 Book Appointment</h2><p style="color:#777;font-size:13px">No payment now. Pay after service.</p>
+<input id="bName" placeholder="Your Full Name"><input id="bPhone" placeholder="Phone e.g 0803...">
+<select id="bService"></select><input type="date" id="bDate"><select id="bTime"><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option></select>
+<button class="btn" onclick="bookNow()">BOOK APPOINTMENT</button></div>
+
+<div class="box" id="support"><h2>💬 Need Help? <span style="color:#C9A227">Support</span></h2><p style="color:#777;font-size:13px">Complaint or question? Only you and us go see am. No WhatsApp.</p>
+<input id="sName" placeholder="Your Name"><input id="sPhone" placeholder="Your Phone"><select id="sType"><option>Complaint about Service</option><option>Complaint about Product / Order</option><option>Payment Problem</option><option>Question</option><option>Other</option></select><textarea id="sMsg" rows="4" placeholder="Write your complaint here..."></textarea>
+<button class="btn btn2" onclick="sendSupport()">SEND TO SUPPORT</button><p style="font-size:12px;color:#999;text-align:center;margin-top:8px">We go reply within 24 hours by phone / email.</p></div>
+
+<div class="box"><h2>📍 Visit Us</h2><p>🏠 Mansoura, Dakahlia, Egypt<br>⏰ Mon - Sun | 8:00 AM - 9:00 PM<br>📞 +20 100 123 4567<br>⭐ 4.9 Rating</p></div>
+
+<footer><b>TOLUWANI UNISEX SALON</b><br>Barbing • Hair • Beauty • Mansoura, Dakahlia, Egypt<br>© 2026 All Rights Reserved<br><br><span class="staff" onclick="openAdmin()">Staff Only • Support Inbox</span></footer>
+
+<button class="cartbtn" onclick="openCart()">🛒 CART (<span id="cartCount">0</span>)</button>
+
+<div id="cartModal" class="modal"><div class="modalBox"><h2>Your Cart</h2><div id="cartItems"></div><p style="margin:12px 0"><b>Total: <span id="cartTotal">₦0</span></b></p><input id="cName" placeholder="Full Name" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><input id="cPhone" placeholder="Phone" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><input id="cAddress" placeholder="Delivery Address" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><button class="btn" onclick="checkout()">PAY WITH BANK CARD / TRANSFER 💳</button><p style="font-size:12px;color:#777;text-align:center;margin:8px">Pay with any bank card, transfer or USSD. No Paystack account needed.</p><button class="btn btn2" onclick="closeCart()">CLOSE</button></div></div>
+
+<div id="adminModal" class="modal"><div class="modalBox"><h2>Staff Only</h2><div id="adminLogin"><input type="password" id="adminPin" placeholder="Enter PIN 1615" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><button class="btn" onclick="checkPin()">UNLOCK INBOX</button><button class="btn btn2" onclick="closeAdmin()" style="margin-top:8px">CLOSE</button></div><div id="adminInbox" style="display:none"><div id="inboxList"></div><button class="btn btn2" onclick="closeAdmin()" style="margin-top:10px">CLOSE</button></div></div></div>
 
 <script>
-let cart = JSON.parse(localStorage.getItem('tolu_cart')||'[]');
-let inbox = JSON.parse(localStorage.getItem('tolu_inbox')||'[]');
-function saveCart(){localStorage.setItem('tolu_cart',JSON.stringify(cart));updateCount()}
-function updateCount(){document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0)}
-updateCount();
-function addToCart(name,price){
-let f=cart.find(i=>i.name===name);
-if(f){f.qty++}else{cart.push({name,price,qty:1})}
-saveCart();alert(name+' added to cart! 🛒');
+const products=[
+{name:"Professional Clipper",cat:"barbing",price:25000,old:32000,img:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80",desc:"Sharp, durable for home & salon"},
+{name:"Beard Oil",cat:"barbing",price:5000,old:6500,img:"https://images.unsplash.com/photo-1593702288056-7927b442d0fa?w=600&q=80",desc:"Soft beard, no itching"},
+{name:"Shaving Cream",cat:"barbing",price:3500,old:4500,img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80",desc:"Smooth shave, no bumps"},
+{name:"Aftershave Spray",cat:"barbing",price:4000,old:5000,img:"https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80",desc:"Cooling, fresh"},
+{name:"Hair Growth Oil",cat:"female",price:6000,old:7500,img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80",desc:"Fast growth & edges"},
+{name:"Human Hair Wig 22\"",cat:"female",price:65000,old:80000,img:"https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80",desc:"Soft, natural, reusable"},
+{name:"Attachment 3 Packs",cat:"female",price:7500,old:9000,img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80",desc:"For braiding"},
+{name:"Hair Conditioner",cat:"female",price:4500,old:5500,img:"https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=80",desc:"Soft & shiny"},
+{name:"Facial Cleanser",cat:"beauty",price:5500,old:7000,img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80",desc:"Clear skin"},
+{name:"Body Lotion",cat:"beauty",price:6500,old:8000,img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80",desc:"Glowing skin"},
+{name:"Nail Polish Set",cat:"nails",price:4500,old:6000,img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80",desc:"12 colors"},
+{name:"Hair Dryer",cat:"female",price:12000,old:15000,img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=600&q=80",desc:"Fast drying"}
+];
+const services=[
+{name:"Barbing / Haircut",price:"₦1,500",desc:"Fade, Afro, Dread maintenance"},
+{name:"Shaving / Beard",price:"₦300",desc:"Clean shave + beard shape"},
+{name:"Pedicure",price:"₦500",desc:"Foot care + polish"},
+{name:"Manicure",price:"₦500",desc:"Hand care + nails"},
+{name:"Female Hair Styling",price:"From ₦2,000",desc:"Braiding, Wig, Styling"},
+{name:"Full Package VIP",price:"₦2,500",desc:"Cut + Shave + Pedicure + Manicure"}
+];
+function renderProducts(filter="all",q=""){
+let list=products.filter(p=>(filter==="all"||p.cat===filter)&&p.name.toLowerCase().includes(q.toLowerCase()));
+document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="card"><span class="badge">-${Math.round((1-p.price/p.old)*100)}%</span><img src="${p.img}"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">₦${p.price.toLocaleString()} <span class="old">₦${p.old.toLocaleString()}</span></div><button class="add" onclick="addToCart('${p.name}',${p.price})">ADD TO CART</button></div>`).join('')||'<p>No product found</p>';
 }
-function openCart(){
-let box=document.getElementById('cartItems');
-if(cart.length===0){box.innerHTML='<p>Your cart is empty.</p>'}else{
-box.innerHTML=cart.map((it,idx)=>`<div class="cart-item"><span>${it.name} x ${it.qty}<br><b>₦${(it.price*it.qty).toLocaleString()}</b></span><button onclick="removeItem(${idx})">✕</button></div>`).join('')}
-let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
-document.getElementById('cartTotal').innerText='₦'+total.toLocaleString();
-document.getElementById('cartModal').style.display='block';
-}
-function removeItem(i){cart.splice(i,1);saveCart();openCart()}
-function closeCart(){document.getElementById('cartModal').style.display='none'}
-function checkout(){
-let name=document.getElementById('cName').value.trim();
-let phone=document.getElementById('cPhone').value.trim();
-let addr=document.getElementById('cAddress').value.trim();
-if(!name||!phone||!addr){alert('Please fill Name, Phone and Address');return}
-if(cart.length===0){alert('Cart is empty');return}
-let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
-let ref='TOLU-'+Date.now();
-let handler=PaystackPop.setup({
-key:'pk_live_1818beef808e59b2b81f8ed8d822d59560d14776',
-email:'ajayimayowa335@gmail.com',
-amount:total*100,
-currency:'NGN',
-ref:ref,
-metadata:{custom_fields:[{display_name:"Customer Name",variable_name:"customer_name",value:name},{display_name:"Phone",variable_name:"phone",value:phone},{display_name:"Address",variable_name:"address",value:addr},{display_name:"Order",variable_name:"order",value:cart.map(c=>c.name+' x'+c.qty).join(', ')}]},
-callback:function(res){
-alert('Payment Successful! ✅\nRef: '+res.reference+'\nWe go call you to confirm delivery.');
-cart=[];saveCart();closeCart();
-},
-onClose:function(){alert('Payment cancelled. You can try again.')}
-});
-handler.openIframe();
-}
-function bookNow(){
-let n=document.getElementById('bName').value;
-let p=document.getElementById('bPhone').value;
-let s=document.getElementById('bService').value;
-let d=document.getElementById('bDate').value;
-let t=document.getElementById('bTime').value;
-if(!n||!p||!d){alert('Please fill Name, Phone and Date');return}
-alert('Booking Received! ✅\n\nName: '+n+'\nService: '+s+'\nDate: '+d+' '+t+'\n\nWe go call you on '+p+' to confirm.');
-}
-function sendSupport(){
-let n=document.getElementById('sName').value.trim();
-let p=document.getElementById('sPhone').value.trim();
-let ty=document.getElementById('sType').value;
-let m=document.getElementById('sMsg').value.trim();
-if(!n||!p||!m){alert('Please fill Name, Phone and your message');return}
-let complaint={name:n,phone:p,type:ty,msg:m,date:new Date().toLocaleString()};
-inbox.unshift(complaint);localStorage.setItem('tolu_inbox',JSON.stringify(inbox));
-let subject=encodeURIComponent('New Support Complaint - '+ty+' from '+n);
-let body=encodeURIComponent('Name: '+n+'\nPhone: '+p+'\nType: '+ty+'\nDate: '+complaint.date+'\n\nMessage:\n'+m);
-window.location.href='mailto:ajayimayowa335@gmail.com?subject='+subject+'&body='+body;
-alert('Complaint Sent! ✅\nWe go reply you within 24 hours.\nYour email app go open to complete sending.');
-document.getElementById('sMsg').value='';
-}
+function filterCat(c){renderProducts(c)}
+function doSearch(){renderProducts("all",document.getElementById('searchBox').value);document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+renderProducts();
+document.getElementById('serviceList').innerHTML=services.map(s=>`<div class="service"><div><b>${s.name}</b><br><small>${s.desc}</small></div><div style="text-align:right"><b style="color:#0A1F44">${s.price}</b><br><button onclick="bookService('${s.name}')">BOOK</button></div></div>`).join('');
+document.getElementById('bService').innerHTML=services.map(s=>`<option>${s.name} - ${s.price}</option>`).join('');
+function bookService(n){let s=services.find(x=>x.name===n);document.getElementById('bService').value=s.name+' - '+s.price;document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
+let cart=JSON.parse(localStorage.getItem('tolu_cart')||'[]');let inbox=JSON.parse(localStorage.getItem('tolu_inbox')||'[]');
+function saveCart(){localStorage.setItem('tolu_cart',JSON.stringify(cart));document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0)}saveCart();
+function addToCart(n,p){let f=cart.find(i=>i.name===n);if(f)f.qty++;else cart.push({name:n,price:p,qty:1});saveCart();alert(n+' added! 🛒')}
+function openCart(){let b=document.getElementById('cartItems');b.innerHTML=cart.length?cart.map((it,i)=>`<div class="cart-item"><span>${it.name} x ${it.qty}<br><b>₦${(it.price*it.qty).toLocaleString()}</b></span><button onclick="removeItem(${i})">✕</button></div>`).join(''):'<p>Cart empty</p>';document.getElementById('cartTotal').innerText='₦'+cart.reduce((a,b)=>a+b.price*b.qty,0).toLocaleString();document.getElementById('cartModal').style.display='block'}
+function removeItem(i){cart.splice(i,1);saveCart();openCart()}function closeCart(){document.getElementById('cartModal').style.display='none'}
+function checkout(){let n=document.getElementById('cName').value.trim(),ph=document.getElementById('cPhone').value.trim(),ad=document.getElementById('cAddress').value.trim();if(!n||!ph||!ad){alert('Fill Name, Phone, Address');return}if(!cart.length){alert('Cart empty');return}let total=cart.reduce((a,b)=>a+b.price*b.qty,0);let h=PaystackPop.setup({key:'pk_live_1818beef808e59b2b81f8ed8d822d59560d14776',email:'ajayimayowa335@gmail.com',amount:total*100,currency:'NGN',ref:'TOLU-'+Date.now(),metadata:{custom_fields:[{display_name:"Customer",variable_name:"customer",value:n},{display_name:"Phone",variable_name:"phone",value:ph},{display_name:"Address",variable_name:"address",value:ad},{display_name:"Order",variable_name:"order",value:cart.map(c=>c.name+' x'+c.qty).join(', ')}]},callback:function(r){alert('Payment Successful! ✅ Ref: '+r.reference+'\nWe go call you.');cart=[];saveCart();closeCart()},onClose:function(){alert('Payment cancelled')}});h.openIframe()}
+function bookNow(){let n=document.getElementById('bName').value,p=document.getElementById('bPhone').value,d=document.getElementById('bDate').value;if(!n||!p||!d){alert('Fill Name, Phone, Date');return}alert('Booking Received! ✅\nWe go call you on '+p)}
+function sendSupport(){let n=document.getElementById('sName').value.trim(),p=document.getElementById('sPhone').value.trim(),ty=document.getElementById('sType').value,m=document.getElementById('sMsg').value.trim();if(!n||!p||!m){alert('Fill Name, Phone, Message');return}inbox.unshift({name:n,phone:p,type:ty,msg:m,date:new Date().toLocaleString()});localStorage.setItem('tolu_inbox',JSON.stringify(inbox));let s=encodeURIComponent('Complaint - '+ty+' from '+n),b=encodeURIComponent('Name: '+n+'\nPhone: '+p+'\nType: '+ty+'\n\n'+m);window.location.href='mailto:ajayimayowa335@gmail.com?subject='+s+'&body='+b;alert('Sent! ✅ We go reply within 24h');document.getElementById('sMsg').value=''}
 function openAdmin(){document.getElementById('adminModal').style.display='block';document.getElementById('adminLogin').style.display='block';document.getElementById('adminInbox').style.display='none'}
 function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function checkPin(){
-if(document.getElementById('adminPin').value==='1615'){
-document.getElementById('adminLogin').style.display='none';
-document.getElementById('adminInbox').style.display='block';
-let list=document.getElementById('inboxList');
-if(inbox.length===0){list.innerHTML='<p>No complaints yet.</p>'}else{
-list.innerHTML=inbox.map(c=>`<div style="background:#1a1a1a;border:1px solid #333;padding:12px;border-radius:10px;margin:8px 0"><b>${c.name}</b> - ${c.phone}<br><small style="color:#aaa">${c.date} | ${c.type}</small><p style="margin-top:6px">${c.msg}</p><a href="tel:${c.phone}" style="color:#d4af37;font-weight:bold">CALL CUSTOMER</a></div>`).join('')}
-}else{alert('Wrong PIN!')}
-}
-function clearInbox(){if(confirm('Clear all complaints?')){inbox=[];localStorage.setItem('tolu_inbox',JSON.stringify(inbox));checkPin()}}
-</script>
-</body>
-</html>
+function checkPin(){if(document.getElementById('adminPin').value==='1615'){document.getElementById('adminLogin').style.display='none';document.getElementById('adminInbox').style.display='block';document.getElementById('inboxList').innerHTML=inbox.length?inbox.map(c=>`<div style="background:#f5f5f5;padding:12px;border-radius:10px;margin:8px 0"><b>${c.name}</b> - ${c.phone}<br><small>${c.date} | ${c.type}</small><p>${c.msg}</p><a href="tel:${c.phone}">CALL CUSTOMER</a></div>`).join(''):'<p>No complaints yet</p>'}else alert('Wrong PIN')}
+</script></body></html>
