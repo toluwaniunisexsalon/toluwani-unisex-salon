@@ -56,8 +56,8 @@ footer{background:#0A1F44;color:#D4AF37;text-align:center;padding:22px;font-size
 </div></div>
 
 <div class="box" id="booking"><h2>📅 Book Appointment</h2><p style="color:#777;font-size:13px">No payment now. Pay after service.</p>
-<input id="bName" placeholder="Your Full Name"><input id="bPhone" placeholder="Phone e.g 09152431615">
-<select id="bService"></select><input type="date" id="bDate"><select id="bTime"><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option></select>
+<input id="bName" placeholder="Your Full Name"><input id="bPhone" placeholder="Your Phone Number">
+<select id="bService"><option value="" disabled selected>Select Service</option></select><input type="date" id="bDate"><select id="bTime"><option value="" disabled selected>Select Time</option><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option></select>
 <button class="btn" onclick="bookNow()">BOOK APPOINTMENT</button></div>
 
 <div class="box" id="support"><h2>💬 Need Help? <span style="color:#C9A227">Support</span></h2><p style="color:#777;font-size:13px">Complaint or question? Only you and our team will see it. We will reply to you by email.</p>
@@ -105,7 +105,7 @@ function filterCat(c){renderProducts(c)}
 function doSearch(){renderProducts("all",document.getElementById('searchBox').value);document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
 renderProducts();
 document.getElementById('serviceList').innerHTML=services.map(s=>`<div class="service"><div><b>${s.name}</b><br><small>${s.desc}</small></div><div style="text-align:right"><b style="color:#0A1F44">${s.price}</b><br><button onclick="bookService('${s.name}')">BOOK</button></div></div>`).join('');
-document.getElementById('bService').innerHTML=services.map(s=>`<option>${s.name} - ${s.price}</option>`).join('');
+document.getElementById('bService').innerHTML='<option value="" disabled selected>Select Service</option>'+services.map(s=>`<option>${s.name} - ${s.price}</option>`).join('');
 function bookService(n){let s=services.find(x=>x.name===n);document.getElementById('bService').value=s.name+' - '+s.price;document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
 let cart=JSON.parse(localStorage.getItem('tolu_cart')||'[]');
 function saveCart(){localStorage.setItem('tolu_cart',JSON.stringify(cart));document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0)}saveCart();
@@ -113,7 +113,7 @@ function addToCart(n,p){let f=cart.find(i=>i.name===n);if(f)f.qty++;else cart.pu
 function openCart(){let b=document.getElementById('cartItems');b.innerHTML=cart.length?cart.map((it,i)=>`<div class="cart-item"><span>${it.name} x ${it.qty}<br><b>₦${(it.price*it.qty).toLocaleString()}</b></span><button onclick="removeItem(${i})">✕</button></div>`).join(''):'<p>Cart empty</p>';document.getElementById('cartTotal').innerText='₦'+cart.reduce((a,b)=>a+b.price*b.qty,0).toLocaleString();document.getElementById('cartModal').style.display='block'}
 function removeItem(i){cart.splice(i,1);saveCart();openCart()}function closeCart(){document.getElementById('cartModal').style.display='none'}
 function checkout(){let n=document.getElementById('cName').value.trim(),ph=document.getElementById('cPhone').value.trim(),ad=document.getElementById('cAddress').value.trim();if(!n||!ph||!ad){alert('Please fill in your Name, Phone and Address');return}if(!cart.length){alert('Cart is empty');return}let total=cart.reduce((a,b)=>a+b.price*b.qty,0);let h=PaystackPop.setup({key:'pk_live_1818beef808e59b2b81f8ed8d822d59560d14776',email:'ajayimayowa335@gmail.com',amount:total*100,currency:'NGN',ref:'TOLU-'+Date.now(),metadata:{custom_fields:[{display_name:"Customer",variable_name:"customer",value:n},{display_name:"Phone",variable_name:"phone",value:ph},{display_name:"Address",variable_name:"address",value:ad},{display_name:"Order",variable_name:"order",value:cart.map(c=>c.name+' x'+c.qty).join(', ')}]},callback:function(r){alert('Payment Successful! ✅ Reference: '+r.reference+'\nWe will call you.');cart=[];saveCart();closeCart()},onClose:function(){alert('Payment cancelled')}});h.openIframe()}
-function bookNow(){let n=document.getElementById('bName').value,p=document.getElementById('bPhone').value,d=document.getElementById('bDate').value;if(!n||!p||!d){alert('Please fill in your Name, Phone and Date');return}alert('Booking Received! ✅\nWe will call you on '+p)}
+function bookNow(){let n=document.getElementById('bName').value.trim(),p=document.getElementById('bPhone').value.trim(),sv=document.getElementById('bService').value,d=document.getElementById('bDate').value,tm=document.getElementById('bTime').value;if(!n||!p||!sv||!d||!tm){alert('Please fill in your Name, Phone, Service, Date and Time');return}alert('Booking Received! ✅\n'+sv+'\nWe will call you on '+p);document.getElementById('bName').value='';document.getElementById('bPhone').value='';document.getElementById('bService').value='';document.getElementById('bDate').value='';document.getElementById('bTime').value='';}
 async function sendSupport(){
 let n=document.getElementById('sName').value.trim(),p=document.getElementById('sPhone').value.trim(),em=document.getElementById('sEmail').value.trim(),ty=document.getElementById('sType').value,m=document.getElementById('sMsg').value.trim();
 if(!n||!p||!em||!m){alert('Please fill in your Name, Phone, Email and Message');return}
