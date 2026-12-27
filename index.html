@@ -122,6 +122,9 @@ formData.append('Name',n);formData.append('Phone',p);formData.append('Email',em)
 formData.append('_autoresponse','Thank you for contacting Toluwani Unisex Salon. We have received your message. We will reply to you within 24 hours by email or phone. Thank you for choosing us.');
 try{await fetch('https://formspree.io/f/mwlbaarb',{method:'POST',body:formData,headers:{'Accept':'application/json'}});}catch(e){}
 alert('Thank you '+n+'! ✅\nYour message has been received.\nWe will reply to you at '+em+' within 24 hours.');
+document.getElementById('sName').value='';
+document.getElementById('sPhone').value='';
+document.getElementById('sEmail').value='';
 document.getElementById('sMsg').value='';
 }
 </script></body></html>
