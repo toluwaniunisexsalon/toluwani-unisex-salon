@@ -23,7 +23,7 @@ header{background:#0A1F44;padding:14px;position:sticky;top:0;z-index:99;box-shad
 .box{background:#fff;border-radius:16px;padding:16px;margin:12px;box-shadow:0 2px 10px #0001}
 .box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
 .btn{width:100%;background:#0A1F44;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px}.btn2{background:#C9A227;color:#0A1F44}
-footer{background:#0A1F44;color:#D4AF37;text-align:center;padding:22px;font-size:13px}footer b{color:#fff}.staff{color:#fff;font-weight:bold;cursor:pointer;text-decoration:underline}
+footer{background:#0A1F44;color:#D4AF37;text-align:center;padding:22px;font-size:13px}footer b{color:#fff}
 .cartbtn{position:fixed;bottom:18px;right:14px;background:#0A1F44;color:#fff;border:2px solid #D4AF37;padding:14px 18px;border-radius:30px;font-weight:900;z-index:99}
 .modal{display:none;position:fixed;inset:0;background:#000a;z-index:200;overflow:auto}.modalBox{background:#fff;margin:20px;border-radius:16px;padding:16px}
 .cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
@@ -68,13 +68,11 @@ footer{background:#0A1F44;color:#D4AF37;text-align:center;padding:22px;font-size
 
 <div class="box"><h2>📍 Visit Us</h2><p>🏠 Mansoura, Dakahlia, Egypt<br>⏰ Mon - Sun | 8:00 AM - 9:00 PM<br>📞 +20 100 123 4567<br>⭐ 4.9 Rating</p></div>
 
-<footer><b>TOLUWANI UNISEX SALON</b><br>Barbing • Hair • Beauty • Mansoura, Dakahlia, Egypt<br>© 2026 All Rights Reserved<br><br><span class="staff" onclick="openAdmin()">Staff Only • Support Inbox</span></footer>
+<footer><b>TOLUWANI UNISEX SALON</b><br>Barbing • Hair • Beauty • Mansoura, Dakahlia, Egypt<br>© 2026 All Rights Reserved</footer>
 
 <button class="cartbtn" onclick="openCart()">🛒 CART (<span id="cartCount">0</span>)</button>
 
 <div id="cartModal" class="modal"><div class="modalBox"><h2>Your Cart</h2><div id="cartItems"></div><p style="margin:12px 0"><b>Total: <span id="cartTotal">₦0</span></b></p><input id="cName" placeholder="Full Name" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><input id="cPhone" placeholder="Phone" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><input id="cAddress" placeholder="Delivery Address" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0"><button class="btn" onclick="checkout()">PAY WITH BANK CARD / TRANSFER 💳</button><p style="font-size:12px;color:#777;text-align:center;margin:8px">Pay with any bank card, transfer or USSD. No Paystack account needed.</p><button class="btn btn2" onclick="closeCart()">CLOSE</button></div></div>
-
-<div id="adminModal" class="modal"><div class="modalBox"><h2>Staff Only</h2><div id="adminLogin"><input type="password" id="adminPin" placeholder="Enter PIN" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0"><button class="btn" onclick="checkPin()">UNLOCK INBOX</button><button class="btn btn2" onclick="closeAdmin()" style="margin-top:8px">CLOSE</button></div><div id="adminInbox" style="display:none"><div id="inboxList"></div><button class="btn btn2" onclick="closeAdmin()" style="margin-top:10px">CLOSE</button></div></div></div>
 
 <script>
 const products=[
@@ -109,7 +107,7 @@ renderProducts();
 document.getElementById('serviceList').innerHTML=services.map(s=>`<div class="service"><div><b>${s.name}</b><br><small>${s.desc}</small></div><div style="text-align:right"><b style="color:#0A1F44">${s.price}</b><br><button onclick="bookService('${s.name}')">BOOK</button></div></div>`).join('');
 document.getElementById('bService').innerHTML=services.map(s=>`<option>${s.name} - ${s.price}</option>`).join('');
 function bookService(n){let s=services.find(x=>x.name===n);document.getElementById('bService').value=s.name+' - '+s.price;document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
-let cart=JSON.parse(localStorage.getItem('tolu_cart')||'[]');let inbox=JSON.parse(localStorage.getItem('tolu_inbox')||'[]');
+let cart=JSON.parse(localStorage.getItem('tolu_cart')||'[]');
 function saveCart(){localStorage.setItem('tolu_cart',JSON.stringify(cart));document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0)}saveCart();
 function addToCart(n,p){let f=cart.find(i=>i.name===n);if(f)f.qty++;else cart.push({name:n,price:p,qty:1});saveCart();alert(n+' added! 🛒')}
 function openCart(){let b=document.getElementById('cartItems');b.innerHTML=cart.length?cart.map((it,i)=>`<div class="cart-item"><span>${it.name} x ${it.qty}<br><b>₦${(it.price*it.qty).toLocaleString()}</b></span><button onclick="removeItem(${i})">✕</button></div>`).join(''):'<p>Cart empty</p>';document.getElementById('cartTotal').innerText='₦'+cart.reduce((a,b)=>a+b.price*b.qty,0).toLocaleString();document.getElementById('cartModal').style.display='block'}
@@ -119,15 +117,10 @@ function bookNow(){let n=document.getElementById('bName').value,p=document.getEl
 async function sendSupport(){
 let n=document.getElementById('sName').value.trim(),p=document.getElementById('sPhone').value.trim(),em=document.getElementById('sEmail').value.trim(),ty=document.getElementById('sType').value,m=document.getElementById('sMsg').value.trim();
 if(!n||!p||!em||!m){alert('Please fill in your Name, Phone, Email and Message');return}
-inbox.unshift({name:n,phone:p,email:em,type:ty,msg:m,date:new Date().toLocaleString()});
-localStorage.setItem('tolu_inbox',JSON.stringify(inbox));
 let formData=new FormData();
 formData.append('Name',n);formData.append('Phone',p);formData.append('Email',em);formData.append('_replyto',em);formData.append('Type',ty);formData.append('Message',m);
 try{await fetch('https://formspree.io/f/mwlbaarb',{method:'POST',body:formData,headers:{'Accept':'application/json'}});}catch(e){}
 alert('Thank you '+n+'! ✅\nYour message has been received.\nWe will reply to you at '+em+' within 24 hours.');
 document.getElementById('sMsg').value='';
 }
-function openAdmin(){document.getElementById('adminModal').style.display='block';document.getElementById('adminLogin').style.display='block';document.getElementById('adminInbox').style.display='none'}
-function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function checkPin(){if(document.getElementById('adminPin').value==='5243'){document.getElementById('adminLogin').style.display='none';document.getElementById('adminInbox').style.display='block';document.getElementById('inboxList').innerHTML=inbox.length?inbox.map(c=>`<div style="background:#f5f5f5;padding:12px;border-radius:10px;margin:8px 0"><b>${c.name}</b> - ${c.phone}<br><small>${c.date} | ${c.type}</small><p>${c.msg}</p><a href="tel:${c.phone}">CALL CUSTOMER</a></div>`).join(''):'<p>No complaints yet</p>'}else alert('Wrong PIN')}
 </script></body></html>
