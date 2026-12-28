@@ -229,5 +229,39 @@ if ('serviceWorker' in navigator) {
 navigator.serviceWorker.register('sw.js');
 }
 </script>
+  <script>
+// FIX SEARCH - search ALL products, ignore category, ignore capital letters
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"], #searchInput, #search');
+  const searchBtn = document.querySelector('button');
+  
+  function fixSearch() {
+    if (!searchInput) return;
+    const q = searchInput.value.toLowerCase().trim();
+    // Show All category first, so Beauty products can show
+    const allBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'All');
+    if (allBtn) allBtn.click();
+    
+    // Try to find all product cards and filter them directly
+    const cards = document.querySelectorAll('[class*="product"], [class*="card"]');
+    let found = 0;
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (!q || text.includes(q)) {
+        card.style.display = '';
+        found++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    console.log('Search for', q, 'found', found);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', fixSearch);
+    searchInput.addEventListener('keyup', fixSearch);
+  }
+});
+  </script>
 </body>
 </html>
