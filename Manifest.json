@@ -2,11 +2,11 @@
   "name": "Toluwani Unisex Salon",
   "short_name": "Toluwani Salon",
   "id": "/toluwani-unisex-salon/",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/toluwani-unisex-salon/",
+  "scope": "/toluwani-unisex-salon/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#FFD700",
+  "background_color": "#0A1F44",
+  "theme_color": "#0A1F44",
   "description": "Toluwani Unisex Salon - Barbing, Hair, Nails and Spa in Mansoura",
   "icons": [
     {
