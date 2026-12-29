@@ -160,7 +160,7 @@ const products=[
 {name:"Human Hair Wig 22\"",cat:"female",price:65000,old:80000,img:"https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80",desc:"Soft, natural, reusable"},
 {name:"Attachment 3 Packs",cat:"female",price:7500,old:9000,img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80",desc:"For braiding"},
 {name:"Hair Conditioner",cat:"female",price:4500,old:5500,img:"https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=80",desc:"Soft & shiny"},
-{name:"Facial Cleanser",cat:"beauty",price:5500,old:7000,img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80",desc:"Clear skin"},
+{name:"Facial Cleanser",cat:"beauty",price:5500,old:7000,img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80",desc:"Clear skin facial cleanser"},
 {name:"Body Lotion",cat:"beauty",price:6500,old:8000,img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80",desc:"Glowing skin"},
 {name:"Nail Polish Set",cat:"nails",price:4500,old:6000,img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80",desc:"12 colors"},
 {name:"Hair Dryer",cat:"female",price:12000,old:15000,img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=600&q=80",desc:"Fast drying"}
@@ -174,11 +174,18 @@ const services=[
 {name:"Full Package VIP",price:"₦2,500",desc:"Cut + Shave + Pedicure + Manicure"}
 ];
 function renderProducts(filter="all",q=""){
-let list=products.filter(p=>(filter==="all"||p.cat===filter)&&p.name.toLowerCase().includes(q.toLowerCase()));
+let qq=(q||"").toLowerCase().trim();
+let list=products.filter(p=>{
+if(filter!=="all" && p.cat!==filter) return false;
+if(!qq) return true;
+let hay=(p.name+" "+p.desc+" "+p.cat).toLowerCase();
+return qq.split(/\s+/).every(w=>hay.includes(w));
+});
 document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="card"><span class="badge">-${Math.round((1-p.price/p.old)*100)}%</span><img src="${p.img}"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">₦${p.price.toLocaleString()} <span class="old">₦${p.old.toLocaleString()}</span></div><button class="add" onclick="addToCart('${p.name}',${p.price})">ADD TO CART</button></div>`).join('')||'<p>No product found</p>';
 }
-function filterCat(c){renderProducts(c)}
-function doSearch(){renderProducts("all",document.getElementById('searchBox').value);document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function filterCat(c){document.getElementById('searchBox').value="";renderProducts(c)}
+function doSearch(){let q=document.getElementById('searchBox').value;renderProducts("all",q);document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+document.getElementById('searchBox').addEventListener('input',function(){renderProducts("all",this.value)});
 renderProducts();
 document.getElementById('serviceList').innerHTML=services.map(s=>`<div class="service"><div><b>${s.name}</b><br><small>${s.desc}</small></div><div style="text-align:right"><b style="color:#0A1F44">${s.price}</b><br><button onclick="bookService('${s.name}')">BOOK</button></div></div>`).join('');
 document.getElementById('bService').innerHTML='<option value="" disabled selected>Select Service</option>'+services.map(s=>`<option>${s.name} - ${s.price}</option>`).join('');
@@ -229,39 +236,5 @@ if ('serviceWorker' in navigator) {
 navigator.serviceWorker.register('sw.js');
 }
 </script>
-  <script>
-// FIX SEARCH - search ALL products, ignore category, ignore capital letters
-document.addEventListener('DOMContentLoaded', function() {
-  const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"], #searchInput, #search');
-  const searchBtn = document.querySelector('button');
-  
-  function fixSearch() {
-    if (!searchInput) return;
-    const q = searchInput.value.toLowerCase().trim();
-    // Show All category first, so Beauty products can show
-    const allBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'All');
-    if (allBtn) allBtn.click();
-    
-    // Try to find all product cards and filter them directly
-    const cards = document.querySelectorAll('[class*="product"], [class*="card"]');
-    let found = 0;
-    cards.forEach(card => {
-      const text = card.textContent.toLowerCase();
-      if (!q || text.includes(q)) {
-        card.style.display = '';
-        found++;
-      } else {
-        card.style.display = 'none';
-      }
-    });
-    console.log('Search for', q, 'found', found);
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', fixSearch);
-    searchInput.addEventListener('keyup', fixSearch);
-  }
-});
-  </script>
 </body>
 </html>
